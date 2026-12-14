@@ -536,6 +536,6 @@ python -m src.mcp_governance_server
 ```
 ## 👤 Author
 
-**Željko Popov** — SAP S/4HANA Integration Architect & Semantic & Knowledge Graph Architect  
+**Željko Popov** — SAP S/4HANA Integration Architect; Semantic & Knowledge Graph Architect  
 * **Knowledge Graph and Ontology:** [@neurozeljko-kg](https://github.com/neurozeljko-kg)  
 * **SAP BTP GitHub:** [@neurozeljko](https://github.com/neurozeljko)
