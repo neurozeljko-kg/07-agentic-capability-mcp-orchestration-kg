@@ -1,361 +1,539 @@
-<div align="center">
+# Agentic AI Capability Reasoning Engine, Live MCP Server & EU AI Act Governance KG
 
-# 🛡️ Agentic AI Capability, MCP & ODRL Governance Knowledge Graph
+A neuro-symbolic Knowledge Graph and live **Model Context Protocol (MCP)** governance engine built on **OWL 2 DL**, **SWRL**, **W3C ODRL 2.2**, **W3C SHACL**, **SKOS**, **W3C PROV-O**, and **RDF-star**. Designed for regulated **Agent-to-Agent (A2A)** workflow orchestration under **HIPAA**, **ISO/IEC 42001**, and **EU AI Act Article 13 (Transparency & Explainability)** constraints.
 
-**Formal OWL 2 DL & W3C SHACL Semantic Governance Architecture for Model Context Protocol (MCP) Tools and Autonomous Agent-to-Agent (A2A) Workflows**
-
-[![Ontology Standard](https://img.shields.io/badge/Ontology-OWL%202%20DL-007ec6?style=for-the-badge&logo=semanticweb&logoColor=white)](https://www.w3.org/TR/owl2-overview/)
-[![Constraint Validation](https://img.shields.io/badge/Validation-W3C%20SHACL-8A2BE2?style=for-the-badge&logo=w3c&logoColor=white)](https://www.w3.org/TR/shacl/)
-[![DL Reasoner](https://img.shields.io/badge/Reasoner-HermiT%201.4.3-2ea44f?style=for-the-badge)](http://www.hermit-reasoner.com/)
-[![EU AI Act](https://img.shields.io/badge/Compliance-EU%20AI%20Act%20Art.%2012%2F13-003399?style=for-the-badge&logo=europeanunion&logoColor=yellow)](https://artificialintelligenceact.eu/)
-[![Policy Engine](https://img.shields.io/badge/Policy-W3C%20ODRL%202.2-e05d44?style=for-the-badge)](https://www.w3.org/TR/odrl-model/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-brightgreen?style=for-the-badge)](https://opensource.org/licenses/MIT)
+![Ontotext GraphDB Visual Graph — Verified Agentic Orchestration Chain](graphdb-visual-graph.png)
 
 ---
 
-**Ontology IRI:** `http://neurozeljko.org/ontologies/agentic-mcp` &nbsp;|&nbsp; **Version:** `1.0.0` &nbsp;|&nbsp; **Preferred Prefix:** `ag:` &nbsp;|&nbsp; **Metrics:** `41 Classes` · `13 Object Properties` · `8 Data Properties` · `12 Benchmark Individuals`
+## 1. Identity, Namespaces & FAIR Ontology Metadata
 
-</div>
-
----
-
-## 📋 Executive Summary
-
-Enterprise deployments of autonomous AI agents and **Model Context Protocol (MCP)** toolchains introduce critical governance risks: unverified state-mutating write operations, unauthorized Personal Identifiable Information (PII) exfiltration, and non-compliance with **EU AI Act Articles 12 & 13** (record-keeping, traceability, and human oversight).
-
-This repository delivers a production-grade **Semantic Governance Knowledge Graph** that enforces pre-execution security gating through two complementary reasoning layers:
-
-1. **🟢 Open-World Automated Classification (`OWL 2 DL` + `HermiT Reasoner`):** Uses formal Description Logic equivalent class axioms (`≡`) to automatically classify executable artifacts into **`VerifiedEnterpriseTool`**, **`UnapprovedHighRiskTool`**, **`BlockedPIIExfiltrationTool`**, or **`Art13CompliantAgentWorkflow`**.
-2. **🔴 Closed-World Policy Enforcement (`W3C SHACL`):** Acts as a strict deterministic runtime gate (`sh:Violation`), rejecting any tool or autonomous agent missing mandatory audit logging (`ag:auditLoggingEnabled true`), independent third-party attestation, or regulatory regime declarations.
-
----
-
-## 🌐 Visual Ontology Overview
-
-<div align="center">
-
-![Agentic AI Capability, MCP & ODRL Governance Ontology Graph](agentic-mcp-ontology-graph.png)
-
-*Figure 1: Interactive VOWL visualization of the OWL 2 DL class hierarchy, object property restrictions, disjointness axioms, and governance relationships (`http://neurozeljko.org/ontologies/agentic-mcp`).*
-
-</div>
+* **Base Ontology IRI:** `http://neurozeljko.org/ontologies/agentic-mcp`
+* **Primary Namespace (`ag:`):** `http://neurozeljko.org/ontologies/agentic-mcp#`
+* **FAIR & Versioning Declarations:**
+  * `owl:versionIRI`: `http://neurozeljko.org/ontologies/agentic-mcp/1.0.0`
+  * `owl:priorVersion`: `http://neurozeljko.org/ontologies/agentic-mcp/0.9.0`
+  * `vann:preferredNamespacePrefix`: `"ag"`
+  * `vann:preferredNamespaceUri`: `"http://neurozeljko.org/ontologies/agentic-mcp#"`
+  * `dcterms:license`: `https://creativecommons.org/licenses/by/4.0/`
+* **External W3C & Community Vocabularies:**
+  * `owl:` (`http://www.w3.org/2002/07/owl#`) — OWL 2 DL class axioms, disjointness, property characteristics
+  * `rdf:` (`http://www.w3.org/1999/02/22-rdf-syntax-ns#`) & `rdfs:` (`http://www.w3.org/2000/01/rdf-schema#`)
+  * `xsd:` (`http://www.w3.org/2001/XMLSchema#`) — Strict literal datatypes (`string`, `boolean`, `integer`, `double`, `date`, `anyURI`)
+  * `odrl:` (`http://www.w3.org/ns/odrl/2/`) — W3C Open Digital Rights Language 2.2 (`Policy`, `Permission`, `Prohibition`, `Duty`)
+  * `skos:` (`http://www.w3.org/2004/02/skos/core#`) — Faceted classification of compliance regimes, industries, and risk tiers
+  * `prov:` (`http://www.w3.org/ns/prov#`) — W3C PROV-O execution and telemetry provenance lineage
+  * `schema:` (`https://schema.org/`) — Alignment of executable artifacts to `schema:SoftwareApplication` / `schema:WebAPI`
+  * `sh:` (`http://www.w3.org/ns/shacl#`) — W3C Shapes Constraint Language transactional validation gates
 
 ---
 
-## 🏗️ Dual-Layer Governance Architecture
+## 2. Technology Stack & End-to-End Architecture
 
-### 1. Semantic Reasoning & Validation Pipeline
+| Layer | Technology & Version | Role in the System |
+| :--- | :--- | :--- |
+| **Ontology Modeling & Deductive Reasoning** | **Protégé 5.6** (`OWL 2 DL` + `HermiT 1.4.3` + `SWRLTab`) | Formal TBox/RBox modeling, OntoClean rigidity separation, ABox population, and SWRL rule deduction |
+| **Semantic Triple Store & Quoted Triples** | **Ontotext GraphDB 11.5** (`RDF4J 5.3.1`, `OWL2-RL`, `SHACL`, `SPARQL-star`) | Triple materialization, RDF-star edge telemetry (`<< s p o >>`), `SPARQL-star` querying, and visual graph exploration |
+| **Property Graph Path Optimization** | **Neo4j AuraDB Free** (`neosemantics / n10s` paradigm, `Cypher / ISO GQL`) | Multi-hop path traversal and weighted reliability/latency/affinity routing (`routingScore`) |
+| **Live MCP Server & Policy Gatekeeper** | **Python 3.11+** (`FastMCP`, `rdflib`, `pyshacl`, `pytest`) | Exposes MCP governance tools, enforces runtime ODRL/SHACL guardrails, and emits EU AI Act Art. 13 JSON-LD traces |
 
-```mermaid
-flowchart TD
-    subgraph KB["📦 OWL 2 DL Knowledge Base (ontology/agentic-mpc-capability.ttl)"]
-        direction TB
-        SA["schema:SoftwareApplication"] --> EA["ag:ExecutableArtifact"]
-        EA --> MCP["ag:MCPTool"]
-        EA --> A2A["ag:AutonomousA2AAgent"]
-        EA --> SRV["ag:MCPServer"]
-        EA --> API["ag:EnterpriseAPIEndpoint"]
-    end
-
-    subgraph OWL["🧠 Open-World Inference Layer (HermiT 1.4.3 Reasoner)"]
-        direction TB
-        V["🟢 ag:VerifiedEnterpriseTool<br/>Audited + Certified + I/O Schemas + Logging"]
-        H["🟠 ag:UnapprovedHighRiskTool<br/>Write Operation + No Human Approval"]
-        B["🔴 ag:BlockedPIIExfiltrationTool<br/>PII Export + Active ODRL Prohibition"]
-        C["🔵 ag:Art13CompliantAgentWorkflow<br/>EU AI Act Art. 13 + Verified Tools + Logging"]
-    end
-
-    subgraph SHACL["🛡️ Closed-World Validation Gate (ontology/agentic-mcp-shapes.shacl.ttl)"]
-        direction TB
-        S1["📐 ag:MCPToolGovernanceShape<br/>Requires auditLoggingEnabled=true & ComplianceAttestation"]
-        S2["⚖️ ag:AutonomousAgentArt13Shape<br/>Requires auditLoggingEnabled=true & ComplianceRegimeConcept"]
-    end
-
-    MCP ==> V
-    MCP ==> H
-    MCP ==> B
-    A2A ==> C
-
-    V & H & B ==> S1
-    C ==> S2
-
-    S1 & S2 ==> OUT{"🚦 Runtime Execution Gate"}
-    OUT -->|"0 Violations"| ALLOW["✅ ALLOW EXECUTION"]
-    OUT -->|"≥ 1 Violation"| BLOCK["⛔ BLOCK & QUARANTINE"]
-
-    style V fill:#d4edda,stroke:#28a745,stroke-width:2px,color:#155724
-    style H fill:#fff3cd,stroke:#ffc107,stroke-width:2px,color:#856404
-    style B fill:#f8d7da,stroke:#dc3545,stroke-width:2px,color:#721c24
-    style C fill:#cce5ff,stroke:#004085,stroke-width:2px,color:#004085
-    style ALLOW fill:#28a745,stroke:#1e7e34,stroke-width:2px,color:#ffffff
-    style BLOCK fill:#dc3545,stroke:#bd2130,stroke-width:2px,color:#ffffff
-```
-
-### 2. Pre-Execution Decision Flow
-
-```mermaid
-sequenceDiagram
-    autonumber
-    participant Agent as 🤖 Autonomous A2A Agent
-    participant Gate as 🛡️ Semantic Governance Gate
-    participant HermiT as 🧠 HermiT OWL Reasoner
-    participant SHACL as 📐 W3C SHACL Validator
-    participant MCP as ⚙️ Enterprise MCP Tool
-
-    Agent->>Gate: Request tool invocation (payload + metadata)
-    Gate->>HermiT: Classify tool & agent axioms
-    HermiT-->>Gate: Inferred class (Verified / HighRisk / Blocked)
-    Gate->>SHACL: Validate closed-world NodeShapes
-    alt 0 SHACL Violations & VerifiedEnterpriseTool
-        SHACL-->>Gate: Conforms = true
-        Gate->>MCP: Authorize execution with audit trail
-        MCP-->>Agent: Return validated OutputPayloadSchema
-    else SHACL Violation or HighRisk / Blocked Class
-        SHACL-->>Gate: Conforms = false (sh:Violation report)
-        Gate-->>Agent: Reject execution & log compliance alert
-    end
+```text
++-----------------------------------------------------------------------------------+
+|                  ONTOLOGY & GOVERNANCE LAYER (OWL 2 DL + SWRL)                    |
+|  - OntoClean Separation: +R Rigid Sortals vs. ~R Anti-Rigid Orchestration Roles   |
+|  - Attestation Model: IndependentThirdPartyAudit vs. VendorSelfClaim            |
+|  - Policy Layer: W3C ODRL 2.2 (Permissions, Prohibitions, HITL Approval Duties)   |
++-----------------------------------------+-----------------------------------------+
+                                          |
+                    +---------------------+---------------------+
+                    v                                           v
++---------------------------------------+   +---------------------------------------+
+|   ONTOXTEXT GRAPHDB 11.5 (RDF-STAR)   |   |    NEO4J AURADB FREE (PROPERTY KG)    |
+|  - OWL2-RL Materialization            |   |  - Labeled ExecutableArtifact Nodes    |
+|  - W3C SHACL Transactional Gatekeeper |   |  - Weighted :CAN_COMPOSE_WITH Edges   |
+|  - Quoted Triples << s p o >> Metrics |   |  - Cypher / ISO GQL Path Optimization |
++-------------------+-------------------+   +-------------------+-------------------+
+                    |                                           |
+                    +---------------------+---------------------+
+                                          v
++-----------------------------------------------------------------------------------+
+|                   LIVE PYTHON FASTMCP GOVERNANCE SERVER                           |
+|  1. discover_verified_tool_chain()        -> Compliant A2A/MCP Workflow Discovery |
+|  2. enforce_odrl_guardrail()              -> Real-Time ODRL & SHACL Gatekeeper    |
+|  3. generate_art13_explainability_trace() -> EU AI Act Art. 13 JSON-LD Audit Log  |
++-----------------------------------------------------------------------------------+
 ```
 
 ---
 
-## 🧩 Ontology Taxonomy & Class Specifications
+## 3. TBox — Formal Class Hierarchy & OntoClean Separation
 
-**Namespace Declarations:**
-* `ag:` $\rightarrow$ `<http://neurozeljko.org/ontologies/agentic-mcp#>`
-* `schema:` $\rightarrow$ `<https://schema.org/>`
-* `skos:` $\rightarrow$ `<http://www.w3.org/2004/02/skos/core#>`
-* `odrl:` $\rightarrow$ `<http://www.w3.org/ns/odrl/2/>`
+The TBox applies **OntoClean** metaproperties (`+R` Rigid Sortals vs. `~R` Anti-Rigid Roles) so that a tool's permanent software identity is never conflated with transient workflow roles or unverified vendor self-certifications.
 
-### Core Class Hierarchy & Defined Governance Classes
+### 3.1 Rigid Software Artifacts (`+R Sortals` — `owl:AllDisjointClasses`)
+* `ag:ExecutableArtifact` (`rdfs:subClassOf schema:SoftwareApplication`)
+  * `ag:MCPServer` — Host runtime exposing Model Context Protocol tools
+  * `ag:MCPTool` — Discrete callable tool hosted on an MCP server
+  * `ag:AutonomousA2AAgent` — Autonomous agent modeled after an A2A Agent Card
+  * `ag:EnterpriseAPIEndpoint` — Backend enterprise system endpoint (e.g., SAP ERP)
 
-| Category | Class URI | Superclass | Axiom Type | Disjointness & Governance Semantics |
-| :--- | :--- | :--- | :--- | :--- |
-| **Runtime** | `ag:ExecutableArtifact` | `schema:SoftwareApplication` | Primitive | Root abstraction for all deployable software components in an agentic topology. |
-| **Runtime** | `ag:MCPServer` | `ag:ExecutableArtifact` | Primitive | Disjoint with `MCPTool`, `AutonomousA2AAgent`, `EnterpriseAPIEndpoint`. Exposes MCP tools. |
-| **Runtime** | `ag:MCPTool` | `ag:ExecutableArtifact` | Primitive | Discrete executable capability invoked via MCP JSON-RPC tool calls. |
-| **Runtime** | `ag:AutonomousA2AAgent` | `ag:ExecutableArtifact` | Primitive | Multi-step autonomous orchestrator coordinating tools and peer agents. |
-| **Runtime** | `ag:EnterpriseAPIEndpoint` | `ag:ExecutableArtifact` | Primitive | Backend enterprise API endpoint (e.g., SAP S/4HANA OData/REST service). |
-| **Inferred** | `ag:VerifiedEnterpriseTool` | `ag:MCPTool` | **Defined (`≡`)** | **🟢 Trusted:** Audited (`IndependentThirdPartyAudit`), certified, I/O schemas bound, logging enabled. |
-| **Inferred** | `ag:UnapprovedHighRiskTool` | `ag:MCPTool` | **Defined (`≡`)** | **🟠 High Risk:** Performs state-mutating write operations without human-in-the-loop approval. |
-| **Inferred** | `ag:BlockedPIIExfiltrationTool` | `ag:MCPTool` | **Defined (`≡`)** | **🔴 Prohibited:** Processes PII for external export while bound to an active ODRL `Prohibition`. |
-| **Inferred** | `ag:Art13CompliantAgentWorkflow` | `ag:AutonomousA2AAgent` | **Defined (`≡`)** | **🔵 Compliant:** Orchestrates `VerifiedEnterpriseTool` instances under EU AI Act Art. 13 with logging. |
-| **Assurance** | `ag:ComplianceAttestation` | `owl:Thing` | Primitive | Third-party audit evidence (subclasses include `ag:IndependentThirdPartyAudit`). |
-| **Assurance** | `ag:SecurityCertification` | `owl:Thing` | Primitive | Covers `ag:ISO42001Certificate`, `ag:SOC2Type2Certificate`, and `ag:HIPAACertificate`. |
-| **Contract** | `ag:DataContractSchema` | `owl:Thing` | Primitive | Covers `ag:InputPayloadSchema` and `ag:OutputPayloadSchema` JSON/XSD contracts. |
-| **Governance** | `ag:Policy` | `owl:Thing` | Primitive | W3C ODRL-aligned policy rules (`Permission`, `Duty`, `Prohibition`). |
-| **Regulatory** | `ag:ComplianceRegimeConcept` | `skos:Concept` | Primitive | SKOS taxonomy of statutory frameworks (e.g., `ag:euAiActArt13Regime`). |
+### 3.2 Abstract Functional Capabilities (`owl:AllDisjointClasses`)
+* `ag:FunctionalCapability`
+  * `ag:DocumentExtractionCapability` — Structured extraction from clinical/financial documents
+  * `ag:ComplianceVerificationCapability` — Regulatory schema and policy verification
+  * `ag:FinancialPostingCapability` — State-mutating ERP ledger posting
+  * `ag:PIIMaskingCapability` — De-identification and redaction of PII/PHI payloads
+
+### 3.3 Data Contract Schemas (`owl:AllDisjointClasses`)
+* `ag:DataContractSchema`
+  * `ag:InputPayloadSchema`
+  * `ag:OutputPayloadSchema`
+
+### 3.4 Anti-Rigid Contextual Roles (`~R Roles`)
+* `ag:OrchestrationRole`
+  * `ag:IngestionRole`
+  * `ag:VerificationRole`
+  * `ag:ExecutionWriterRole`
+  * `ag:AuditObserverRole`
+
+### 3.5 Security, W3C ODRL 2.2 Policies & Regulatory Attestations
+* `odrl:Policy` (`odrl:Permission`, `odrl:Prohibition`, `odrl:Duty`)
+  * `ag:HumanInTheLoopApprovalDuty` (`rdfs:subClassOf odrl:Duty` — requires human sign-off prior to state-mutating writes)
+* `ag:SecurityCertification` (`ag:HIPAACertificate`, `ag:ISO42001Certificate`, `ag:SOC2Type2Certificate`)
+* `ag:ComplianceAttestation`
+  * `ag:VendorSelfClaim` (`owl:disjointWith ag:IndependentThirdPartyAudit`)
+  * `ag:IndependentThirdPartyAudit` (`owl:disjointWith ag:VendorSelfClaim`)
+* `ag:ComplianceRegimeConcept` (`rdfs:subClassOf skos:Concept` — faceted across industry, regulation, and risk tier)
+* `ag:OperationRiskProfile` (`ag:ReadOnlyOperation`, `ag:StateMutatingWriteOperation`, `ag:ExternalPIIExportOperation`)
+
+### 3.6 Reasoner-Inferred Classes (Populated Exclusively via OWL / SWRL)
+* `ag:VerifiedEnterpriseTool` — Artifacts backed by valid independent third-party audits
+* `ag:UnapprovedHighRiskTool` — Write-capable artifacts lacking `ag:HumanInTheLoopApprovalDuty`
+* `ag:BlockedPIIExfiltrationTool` — External PII export tools lacking explicit masking/export permission
+* `ag:Art13CompliantAgentWorkflow` — End-to-end workflows satisfying EU AI Act Article 13 traceability
 
 ---
 
-## 🔗 Semantic Properties Reference
+## 4. RBox — Object Properties & OWL Axioms
 
-### Object Properties (`13 Total`)
+| Object Property | Domain $\rightarrow$ Range | OWL / Modeling Characteristics |
+| :--- | :--- | :--- |
+| `ag:hostedOnMCPServer` | `ag:MCPTool` $\rightarrow$ `ag:MCPServer` | `owl:FunctionalProperty` |
+| `ag:exposesCapability` | `ag:ExecutableArtifact` $\rightarrow$ `ag:FunctionalCapability` | Standard object property |
+| `ag:requiresInputSchema` | `ag:ExecutableArtifact` $\rightarrow$ `ag:DataContractSchema` | Standard object property |
+| `ag:producesOutputSchema` | `ag:ExecutableArtifact` $\rightarrow$ `ag:DataContractSchema` | Standard object property |
+| `ag:canComposeWith` | `ag:ExecutableArtifact` $\rightarrow$ `ag:ExecutableArtifact` | `rdfs:subPropertyOf ag:upstreamComposableWith`; inferred via `SWRL_01` |
+| `ag:upstreamComposableWith` | `ag:ExecutableArtifact` $\rightarrow$ `ag:ExecutableArtifact` | `owl:TransitiveProperty` |
+| `ag:playsOrchestrationRole` | `ag:ExecutableArtifact` $\rightarrow$ `ag:OrchestrationRole` | OntoClean `+R` $\rightarrow$ `~R` contextual role assignment |
+| `ag:governedByODRLPolicy` | `ag:ExecutableArtifact` $\rightarrow$ `odrl:Policy` | Mandatory in W3C SHACL (`ag:MCPRegistrationMandatoryShape`) |
+| `ag:requiresOperationType` | `ag:ExecutableArtifact` $\rightarrow$ `ag:OperationRiskProfile` | `owl:FunctionalProperty` |
+| `ag:hasAttestation` | `ag:ExecutableArtifact` $\rightarrow$ `ag:ComplianceAttestation` | Separates self-claims from accredited third-party audits |
+| `ag:attestsRegime` | `ag:ComplianceAttestation` $\rightarrow$ `ag:ComplianceRegimeConcept` | Links attestation to SKOS regulatory facet |
+| `ag:handlesSensitiveData` | `ag:DataContractSchema` $\rightarrow$ `ag:ComplianceRegimeConcept` | Flags PII/PHI sensitivity on payload schemas |
 
-| Property URI | Domain | Range | OWL Characteristics | Functional Role |
-| :--- | :--- | :--- | :--- | :--- |
-| `ag:exposesTool` | `ag:MCPServer` | `ag:MCPTool` | `Asymmetric`, `Irreflexive`, `InverseOf(isExposedByServer)` | Maps an MCP server to the executable tools it registers. |
-| `ag:isExposedByServer` | `ag:MCPTool` | `ag:MCPServer` | `Asymmetric`, `Irreflexive`, `InverseOf(exposesTool)` | Identifies the host server responsible for tool execution. |
-| `ag:orchestratesArtifact` | `ag:AutonomousA2AAgent` | `ag:ExecutableArtifact` | `Asymmetric`, `Irreflexive` | Links an orchestrator agent to downstream tools or sub-agents. |
-| `ag:hasComplianceAttestation` | `ag:ExecutableArtifact` | `ag:ComplianceAttestation` | Governance | Associates an artifact with a verified audit attestation record. |
-| `ag:hasSecurityCertification` | `ag:ExecutableArtifact` | `ag:SecurityCertification` | Governance | Links an artifact to ISO/IEC 42001, SOC 2 Type II, or HIPAA credentials. |
-| `ag:requiresInputSchema` | `ag:MCPTool` | `ag:InputPayloadSchema` | Data Contract | Enforces strict input payload validation prior to execution. |
-| `ag:producesOutputSchema` | `ag:MCPTool` | `ag:OutputPayloadSchema` | Data Contract | Guarantees deterministic output payload structure. |
-| `ag:hasOperationRiskProfile` | `ag:MCPTool` | `ag:OperationRiskProfile` | Risk Profiling | Assigns operational risk metadata (e.g., read-only vs. ledger posting). |
-| `ag:subjectToPolicy` | `ag:ExecutableArtifact` | `ag:Policy` | ODRL Policy | Binds an executable artifact to an ODRL prohibition or duty. |
-| `ag:governedByComplianceRegime` | `ag:ExecutableArtifact` | `ag:ComplianceRegimeConcept` | Regulatory | Declares the governing statutory regime (e.g., EU AI Act Art. 13). |
+---
 
-### Data Properties (`8 Total`)
+## 5. Data Properties & RDF-star (`<< s p o >>`) Edge Telemetry Variables
 
-| Property URI | Domain | Datatype | Compliance & Gating Semantics |
+### 5.1 Standard Data Properties
+| Data Property | Domain | Datatype | Purpose & Constraints |
 | :--- | :--- | :--- | :--- |
-| `ag:auditLoggingEnabled` | `ag:ExecutableArtifact` | `xsd:boolean` | Enforces tamper-evident execution logging mandated by EU AI Act Art. 12 & 13. |
-| `ag:isHumanApprovalRequired` | `ag:MCPTool` | `xsd:boolean` | Controls whether human-in-the-loop authorization gates state-mutating actions. |
-| `ag:handlesPersonalData` | `ag:MCPTool` | `xsd:boolean` | Flags GDPR-regulated Personal Identifiable Information (PII) processing. |
+| `ag:artifactVersion` | `ag:ExecutableArtifact` | `xsd:string` | Semantic version (e.g., `"1.2.0"`, `"2.0.1"`) |
+| `ag:mcpEndpointUri` | `ag:ExecutableArtifact` | `xsd:anyURI` | Transport URI for MCP tool invocation |
+| `ag:technicalOwnerEmail` | `ag:ExecutableArtifact` | `xsd:string` | Accountable engineering owner email |
+| `ag:lifecycleStatus` | `ag:ExecutableArtifact` | `xsd:string` | Operational state (`"Active"`, `"Deprecated"`, `"Revoked"`) |
+| `ag:handlesPII` | `ag:ExecutableArtifact` | `xsd:boolean` | Flags whether the artifact processes PII/PHI records |
+| `ag:auditValidUntil` | `ag:ComplianceAttestation` | `xsd:date` | Audit expiration date (`>= "2026-12-11"^^xsd:date` in SHACL) |
+| `ag:maxAutonomousAmountEur` | `ag:ExecutableArtifact` | `xsd:double` | Financial ceiling before mandatory human escalation |
+| `ag:jsonSchemaHash` | `ag:DataContractSchema` | `xsd:string` | SHA-256 fingerprint of the JSON schema contract |
 
----
+### 5.2 RDF-star Quoted Triple Variables (`ontology/agentic-mcp-telemetry.ttls`)
+Runtime observability metrics are attached directly to inferred composition edges (`<< ?toolA ag:canComposeWith ?toolB >>`) and capability assertions (`<< ?tool ag:exposesCapability ?cap >>`) without intermediate reification blank nodes:
 
-## 🧪 Benchmark Evaluation & Validation Matrix
-
-The knowledge base includes **12 benchmark individuals** (4 executable artifacts and 8 governance/compliance metadata records) verified in **Protégé 5.6+** using **HermiT 1.4.3** (`~21 ms` inference cycle) and **W3C SHACL**:
-
-| Benchmark Individual | Asserted Class | HermiT Inferred Class | SHACL Report | Gate Outcome | Root Cause & Governance Evidence |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| `ag:sapInvoiceExtractorTool` | `ag:MCPTool` | `ag:VerifiedEnterpriseTool` | 🟢 **0 Violations** | ✅ **ALLOW** | Holds `deloitteAudit2026` & `iso42001Cert_01`, I/O schemas attached, `auditLoggingEnabled = true`. |
-| `ag:financeComplianceOrchestratorAgent` | `ag:AutonomousA2AAgent` | `ag:Art13CompliantAgentWorkflow` | 🟢 **0 Violations** | ✅ **ALLOW** | Governed by `euAiActArt13Regime`, orchestrates `sapInvoiceExtractorTool`, logging enabled. |
-| `ag:unsupervisedLedgerPosterTool` | `ag:MCPTool` | `ag:UnapprovedHighRiskTool` | 🔴 **3 Violations** | ⛔ **BLOCK** | Executes `sapPostingWriteOp` with `isHumanApprovalRequired = false`; lacks audit & logging. |
-| `ag:externalCrmPiiSyncTool` | `ag:MCPTool` | `ag:BlockedPIIExfiltrationTool` | 🔴 **3 Violations** | ⛔ **BLOCK** | Exports PII (`handlesPersonalData = true`) under ODRL `gdprPiiExportProhibition`; lacks audit & logging. |
-
----
-
-## 💻 Formal Axioms, SHACL Constraints & Queries
-
-### 1. OWL 2 DL Equivalent Class Axioms (Manchester Syntax)
-
-```owl
-Class: ag:VerifiedEnterpriseTool
-    Annotations:
-        rdfs:comment "An MCPTool verified by an independent third-party audit, holding a valid security certification, enforcing input/output data contracts, and maintaining active audit logging."@en
-    EquivalentTo:
-        ag:MCPTool
-         and (ag:hasComplianceAttestation some ag:IndependentThirdPartyAudit)
-         and (ag:hasSecurityCertification some ag:SecurityCertification)
-         and (ag:producesOutputSchema some ag:OutputPayloadSchema)
-         and (ag:requiresInputSchema some ag:InputPayloadSchema)
-         and (ag:auditLoggingEnabled value true)
-
-Class: ag:UnapprovedHighRiskTool
-    Annotations:
-        rdfs:comment "An MCPTool performing state-mutating write operations without mandatory human-in-the-loop approval."@en
-    EquivalentTo:
-        ag:MCPTool
-         and (ag:hasOperationRiskProfile some ag:StateMutatingWriteOperation)
-         and (ag:isHumanApprovalRequired value false)
-
-Class: ag:BlockedPIIExfiltrationTool
-    Annotations:
-        rdfs:comment "An MCPTool processing personal identifiable information (PII) for external export while subject to an active ODRL prohibition policy."@en
-    EquivalentTo:
-        ag:MCPTool
-         and (ag:handlesPersonalData value true)
-         and (ag:subjectToPolicy some ag:Prohibition)
-
-Class: ag:Art13CompliantAgentWorkflow
-    Annotations:
-        rdfs:comment "An autonomous agent-to-agent workflow orchestrating verified enterprise MCP tools with active audit logging under a declared compliance regime aligned with EU AI Act Article 13."@en
-    EquivalentTo:
-        ag:AutonomousA2AAgent
-         and (ag:governedByComplianceRegime some ag:ComplianceRegimeConcept)
-         and (ag:orchestratesArtifact some ag:VerifiedEnterpriseTool)
-         and (ag:auditLoggingEnabled value true)
-```
-
-### 2. Closed-World W3C SHACL Shapes (`ontology/agentic-mcp-shapes.shacl.ttl`)
+* `ag:executionSuccessRate` (`xsd:double`) — Empirical production reliability (e.g., `0.994`, `0.998`)
+* `ag:p95LatencyMs` (`xsd:integer`) — 95th-percentile latency in milliseconds (e.g., `125`, `85`)
+* `ag:coInstallAffinityScore` (`xsd:double`) — Historical co-occurrence score (`0.0–1.0`) used by Neo4j path optimization
+* `ag:costPer1kCallsEur` (`xsd:double`) — Operational cost per 1,000 invocations in EUR
+* `prov:wasDerivedFrom` (`xsd:string`) — OpenTelemetry trace batch identifier (`"otel-prod-telemetry-2026-12"`)
 
 ```turtle
 @prefix ag:   [http://neurozeljko.org/ontologies/agentic-mcp#](http://neurozeljko.org/ontologies/agentic-mcp#) .
-@prefix sh:   [http://www.w3.org/ns/shacl#](http://www.w3.org/ns/shacl#) .
+@prefix prov: [http://www.w3.org/ns/prov#](http://www.w3.org/ns/prov#) .
 @prefix xsd:  [http://www.w3.org/2001/XMLSchema#](http://www.w3.org/2001/XMLSchema#) .
-@prefix rdf:  [http://www.w3.org/1999/02/22-rdf-syntax-ns#](http://www.w3.org/1999/02/22-rdf-syntax-ns#) .
-@prefix rdfs: [http://www.w3.org/2000/01/rdf-schema#](http://www.w3.org/2000/01/rdf-schema#) .
 
-ag:MCPToolGovernanceShape
-    a sh:NodeShape ;
-    sh:targetClass ag:MCPTool ;
-    sh:property [
-        sh:path ag:auditLoggingEnabled ;
-        sh:datatype xsd:boolean ;
-        sh:hasValue true ;
-        sh:minCount 1 ;
-        sh:severity sh:Violation ;
-        sh:message "EU AI Act Art. 12/13 Violation: Every MCPTool must have auditLoggingEnabled set to true." ;
-    ] ;
-    sh:property [
-        sh:path ag:hasComplianceAttestation ;
-        sh:class ag:ComplianceAttestation ;
-        sh:minCount 1 ;
-        sh:severity sh:Violation ;
-        sh:message "Governance Violation: MCPTool lacks a linked ComplianceAttestation record." ;
-    ] .
+<< ag:TOOL_OCR_MEDICAL_VERIFIED ag:canComposeWith ag:AGENT_A2A_COMPLIANCE_CHECK >>
+    ag:executionSuccessRate "0.994"^^xsd:double ;
+    ag:p95LatencyMs 125 ;
+    ag:coInstallAffinityScore "0.92"^^xsd:double ;
+    ag:costPer1kCallsEur "1.85"^^xsd:double ;
+    prov:wasDerivedFrom "otel-prod-telemetry-2026-12" .
 
-ag:AutonomousAgentArt13Shape
-    a sh:NodeShape ;
-    sh:targetClass ag:AutonomousA2AAgent ;
-    sh:property [
-        sh:path ag:auditLoggingEnabled ;
-        sh:datatype xsd:boolean ;
-        sh:hasValue true ;
-        sh:minCount 1 ;
-        sh:severity sh:Violation ;
-        sh:message "EU AI Act Art. 13 Violation: AutonomousA2AAgent must have auditLoggingEnabled set to true." ;
-    ] ;
-    sh:property [
-        sh:path ag:governedByComplianceRegime ;
-        sh:class ag:ComplianceRegimeConcept ;
-        sh:minCount 1 ;
-        sh:severity sh:Violation ;
-        sh:message "EU AI Act Art. 13 Violation: AutonomousA2AAgent must declare a governing ComplianceRegimeConcept." ;
-    ] .
-```
-
-### 3. Competency Questions in Protégé `DL Query`
-
-* **CQ1 — Identify production-approved EU AI Act Article 13 agent workflows:**
-  ```text
-  AutonomousA2AAgent and (orchestratesArtifact some VerifiedEnterpriseTool) and (auditLoggingEnabled value true)
-  ```
-  *Result:* `ag:financeComplianceOrchestratorAgent`
-
-* **CQ2 — Isolate all high-risk or policy-prohibited MCP tools for immediate quarantine:**
-  ```text
-  UnapprovedHighRiskTool or BlockedPIIExfiltrationTool
-  ```
-  *Result:* `ag:externalCrmPiiSyncTool`, `ag:unsupervisedLedgerPosterTool`
-
-* **CQ3 — Retrieve all executable artifacts governed by statutory regimes or ODRL prohibitions:**
-  ```text
-  ExecutableArtifact and ((governedByComplianceRegime some ComplianceRegimeConcept) or (subjectToPolicy some Prohibition))
-  ```
-  *Result:* `ag:externalCrmPiiSyncTool`, `ag:financeComplianceOrchestratorAgent`
-
-### 4. Production SPARQL Governance Audit Queries
-
-#### Query A: Full Lineage Audit of EU AI Act Art. 13 Compliant Agents
-```sparql
-PREFIX ag:   [http://neurozeljko.org/ontologies/agentic-mcp#](http://neurozeljko.org/ontologies/agentic-mcp#)
-PREFIX rdf:  [http://www.w3.org/1999/02/22-rdf-syntax-ns#](http://www.w3.org/1999/02/22-rdf-syntax-ns#)
-PREFIX rdfs: [http://www.w3.org/2000/01/rdf-schema#](http://www.w3.org/2000/01/rdf-schema#)
-
-SELECT ?agent ?regime ?verifiedTool ?certification ?attestation
-WHERE {
-    ?agent a ag:AutonomousA2AAgent ;
-           ag:auditLoggingEnabled true ;
-           ag:governedByComplianceRegime ?regime ;
-           ag:orchestratesArtifact ?verifiedTool .
-    ?verifiedTool ag:hasSecurityCertification ?certification ;
-                  ag:hasComplianceAttestation ?attestation .
-}
-```
-
-#### Query B: Security Gate Violation & Risk Exposure Report
-```sparql
-PREFIX ag:  [http://neurozeljko.org/ontologies/agentic-mcp#](http://neurozeljko.org/ontologies/agentic-mcp#)
-PREFIX xsd: [http://www.w3.org/2001/XMLSchema#](http://www.w3.org/2001/XMLSchema#)
-
-SELECT ?tool ?logging ?humanApproval ?handlesPII ?policy
-WHERE {
-    ?tool a ag:MCPTool .
-    OPTIONAL { ?tool ag:auditLoggingEnabled ?logging . }
-    OPTIONAL { ?tool ag:isHumanApprovalRequired ?humanApproval . }
-    OPTIONAL { ?tool ag:handlesPersonalData ?handlesPII . }
-    OPTIONAL { ?tool ag:subjectToPolicy ?policy . }
-    FILTER (!BOUND(?logging) || ?logging = false || BOUND(?policy))
-}
+<< ag:AGENT_A2A_COMPLIANCE_CHECK ag:canComposeWith ag:TOOL_ERP_POSTING_GUARDED >>
+    ag:executionSuccessRate "0.998"^^xsd:double ;
+    ag:p95LatencyMs 85 ;
+    ag:coInstallAffinityScore "0.95"^^xsd:double ;
+    ag:costPer1kCallsEur "0.90"^^xsd:double ;
+    prov:wasDerivedFrom "otel-prod-telemetry-2026-12" .
 ```
 
 ---
 
-## 📁 Repository Structure
+## 6. ABox — Complete Named Individuals & "Kill-Shot" Governance Scenario
+
+**Business Scenario:** Automated ingestion, regulatory verification, and SAP ERP financial posting of hospital medical invoices under **HIPAA** and **ISO/IEC 42001** compliance.
+
+### 6.1 Valid 3-Step Orchestration Chain (Passes Reasoning & SHACL)
+1. **`ag:TOOL_OCR_MEDICAL_VERIFIED`** (`ag:MCPTool`)
+   * **Contract:** `ag:requiresInputSchema ag:PDF_Medical_Invoice` $\rightarrow$ `ag:producesOutputSchema ag:FHIR_Invoice_JSON`
+   * **Role & Capability:** `ag:ingestionRole_01`, `ag:medDocExtractionCap`
+   * **Governance:** `ag:hipaaIsoIndependentAudit_01` (`ag:IndependentThirdPartyAudit` for `ag:hipaaRegime` + `ag:iso42001Regime`), `ag:medicalReadOnlyOp` (`ag:ReadOnlyOperation`), `ag:hipaaReadPermission` (`odrl:Permission`), `ag:handlesPII true`
+2. **`ag:AGENT_A2A_COMPLIANCE_CHECK`** (`ag:AutonomousA2AAgent`)
+   * **Contract:** `ag:requiresInputSchema ag:FHIR_Invoice_JSON` $\rightarrow$ `ag:producesOutputSchema ag:Validated_SAP_IDoc`
+   * **Role & Capability:** `ag:verificationRole_01`, `ag:complianceVerifyCap`
+   * **Governance:** `ag:hipaaIsoIndependentAudit_01` (`ag:IndependentThirdPartyAudit` for `ag:hipaaRegime` + `ag:iso42001Regime`), `ag:medicalReadOnlyOp` (`ag:ReadOnlyOperation`), `ag:hipaaReadPermission`, `ag:handlesPII true`
+3. **`ag:TOOL_ERP_POSTING_GUARDED`** (`ag:MCPTool`)
+   * **Contract:** `ag:requiresInputSchema ag:Validated_SAP_IDoc` $\rightarrow$ `ag:producesOutputSchema ag:ERP_Receipt_JSON`
+   * **Role & Capability:** `ag:executionWriterRole_01`, `ag:financialPostingCap`
+   * **Governance:** `ag:sapPostingWriteOp` (`ag:StateMutatingWriteOperation`), `ag:guardedErpWriteDuty` (`ag:HumanInTheLoopApprovalDuty`), `ag:handlesPII false`
+
+### 6.2 Intentionally Risky / Non-Compliant Entities (Automatically Excluded or Blocked)
+* **`ag:TOOL_OCR_CHEAP_SELFCLAIMED`**: Declares `ag:cheapVendorSelfClaim_01` (`ag:VendorSelfClaim`) without an independent third-party audit — automatically excluded from `ag:canComposeWith` composition despite lower latency and cost.
+* **`ag:TOOL_ERP_ROGUE_AUTOWRITE`**: Declares `ag:sapPostingWriteOp` (`ag:StateMutatingWriteOperation`) without `ag:HumanInTheLoopApprovalDuty` — classified as `ag:UnapprovedHighRiskTool` by `SWRL_02` and rejected by SHACL on insert.
+* **`ag:TOOL_ANALYTICS_PII_LEAK`**: Declares `ag:externalPiiExportOp` (`ag:ExternalPIIExportOperation`) with `ag:handlesPII true` and `ag:gdprPiiExportProhibition` (`odrl:Prohibition`) — classified as `ag:BlockedPIIExfiltrationTool` by `SWRL_03`.
+* **Additional Domain & Governance Individuals:** `ag:deloitteAudit2026`, `ag:iso42001Cert_01`, `ag:euAiActArt13Regime`, `ag:financeComplianceOrchestratorAgent`, `ag:sapInvoiceExtractorTool`, `ag:unsupervisedLedgerPosterTool`, `ag:externalCrmPiiSyncTool`, `ag:invoiceInputSchema_v1`, `ag:invoiceOutputSchema_v1`.
+
+---
+
+## 7. Deductive SWRL Rules & W3C SHACL Gatekeeper
+
+### 7.1 SWRL Inference Rules
+* **`SWRL_01_SchemaAndComplianceComposability`**:
+  ```swrl
+  ag:ExecutableArtifact(?a) ^ ag:ExecutableArtifact(?b) ^
+  ag:producesOutputSchema(?a, ?schema) ^ ag:requiresInputSchema(?b, ?schema) ^
+  ag:hasAttestation(?a, ?attA) ^ ag:IndependentThirdPartyAudit(?attA) ^ ag:attestsRegime(?attA, ?regime) ^
+  ag:hasAttestation(?b, ?attB) ^ ag:IndependentThirdPartyAudit(?attB) ^ ag:attestsRegime(?attB, ?regime)
+  -> ag:canComposeWith(?a, ?b)
+  ```
+* **`SWRL_02_MissingHITLWriteBlock`**:
+  ```swrl
+  ag:ExecutableArtifact(?tool) ^ ag:requiresOperationType(?tool, ?op) ^
+  ag:StateMutatingWriteOperation(?op) ^ ag:governedByODRLPolicy(?tool, ?pol) ^
+  odrl:Prohibition(?pol)
+  -> ag:UnapprovedHighRiskTool(?tool)
+  ```
+* **`SWRL_03_PIIExfiltrationBlock`**:
+  ```swrl
+  ag:ExecutableArtifact(?tool) ^ ag:requiresOperationType(?tool, ?op) ^
+  ag:ExternalPIIExportOperation(?op) ^ ag:handlesPII(?tool, true)
+  -> ag:BlockedPIIExfiltrationTool(?tool)
+  ```
+
+### 7.2 W3C SHACL Validation Shapes (`shacl/shacl-mcp-gatekeeper.ttl`)
+```turtle
+@prefix ag:   [http://neurozeljko.org/ontologies/agentic-mcp#](http://neurozeljko.org/ontologies/agentic-mcp#) .
+@prefix odrl: [http://www.w3.org/ns/odrl/2/](http://www.w3.org/ns/odrl/2/) .
+@prefix sh:   [http://www.w3.org/ns/shacl#](http://www.w3.org/ns/shacl#) .
+@prefix xsd:  [http://www.w3.org/2001/XMLSchema#](http://www.w3.org/2001/XMLSchema#) .
+
+ag:MCPRegistrationMandatoryShape
+    a sh:NodeShape ;
+    sh:targetClass ag:ExecutableArtifact ;
+    sh:property [
+        sh:path ag:technicalOwnerEmail ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+        sh:pattern "^[^@\\s]+@[^@\\s]+\\.[^@\\s]+$" ;
+        sh:message "Every registered artifact must declare a valid technicalOwnerEmail." ;
+    ] ;
+    sh:property [
+        sh:path ag:governedByODRLPolicy ;
+        sh:minCount 1 ;
+        sh:message "Every executable artifact must be bound to at least one W3C ODRL 2.2 policy." ;
+    ] ;
+    sh:property [
+        sh:path ag:artifactVersion ;
+        sh:minCount 1 ;
+        sh:datatype xsd:string ;
+    ] ;
+    sh:property [
+        sh:path ag:lifecycleStatus ;
+        sh:minCount 1 ;
+        sh:in ( "Active" "Deprecated" "Revoked" ) ;
+    ] .
+
+ag:WriteActionHITLShape
+    a sh:NodeShape ;
+    sh:targetClass ag:ExecutableArtifact ;
+    sh:sparql [
+        sh:message "StateMutatingWriteOperation artifacts require an ODRL HumanInTheLoopApprovalDuty." ;
+        sh:prefixes [
+            sh:declare [ sh:prefix "ag" ; sh:namespace "[http://neurozeljko.org/ontologies/agentic-mcp#](http://neurozeljko.org/ontologies/agentic-mcp#)"^^xsd:anyURI ] ;
+            sh:declare [ sh:prefix "odrl" ; sh:namespace "[http://www.w3.org/ns/odrl/2/](http://www.w3.org/ns/odrl/2/)"^^xsd:anyURI ] ;
+        ] ;
+        sh:select """
+            SELECT $this
+            WHERE {
+                $this ag:requiresOperationType ?op .
+                ?op a ag:StateMutatingWriteOperation .
+                FILTER NOT EXISTS {
+                    $this ag:governedByODRLPolicy ?pol .
+                    ?pol a ag:HumanInTheLoopApprovalDuty .
+                }
+            }
+        """ ;
+    ] .
+
+ag:AuditExpiryShape
+    a sh:NodeShape ;
+    sh:targetClass ag:IndependentThirdPartyAudit ;
+    sh:property [
+        sh:path ag:auditValidUntil ;
+        sh:minCount 1 ;
+        sh:datatype xsd:date ;
+        sh:minInclusive "2026-12-11"^^xsd:date ;
+        sh:message "Independent compliance audit has expired." ;
+    ] .
+```
+
+---
+
+## 8. Live Python `FastMCP` Governance Server (`src/mcp_governance_server.py`)
+
+The server loads the OWL 2 DL ontology, RDF-star telemetry, and SHACL shapes into an in-memory reasoning and validation engine and exposes three MCP tools:
+
+1. **`discover_verified_tool_chain(intent_text, required_regimes, max_latency_ms)`**
+   * Finds valid multi-hop `ag:canComposeWith` paths meeting regulatory regimes (e.g., `["HIPAA", "ISO42001"]`) and P95 latency thresholds.
+   * Returns `selected_chain`, `total_p95_latency_ms`, `excluded_candidates`, and formal ontological rejection reasons.
+2. **`enforce_odrl_guardrail(tool_iri, caller_role, operation_type, payload_contains_pii, amount_eur)`**
+   * Evaluates runtime invocation requests against ODRL 2.2 permissions/prohibitions/duties and SHACL constraints.
+   * Returns `decision` (`"ALLOW"`, `"REQUIRE_HITL"`, or `"DENY"`), `violated_shacl_shape`, and `odrl_duty_required`.
+3. **`generate_art13_explainability_trace(workflow_id)`**
+   * Emits an **EU AI Act Article 13** compliant JSON-LD trace containing `trace_id`, `timestamp_utc`, `selected_chain`, `rejected_candidates_with_proof`, `odrl_policies_checked`, and `human_oversight_gate`.
+
+```python
+from datetime import datetime, timezone
+from pathlib import Path
+from typing import Any
+from fastmcp import FastMCP
+from rdflib import Graph, Namespace, RDF
+
+AG = Namespace("[http://neurozeljko.org/ontologies/agentic-mcp#](http://neurozeljko.org/ontologies/agentic-mcp#)")
+ODRL = Namespace("[http://www.w3.org/ns/odrl/2/](http://www.w3.org/ns/odrl/2/)")
+
+mcp = FastMCP("Agentic-MCP-Governance-Server")
+
+
+class AgenticGovernanceEngine:
+    def __init__(
+        self,
+        ontology_path: Path = Path("ontology/agentic-mpc-capability.ttl"),
+        telemetry_path: Path = Path("ontology/agentic-mcp-telemetry.ttls"),
+        shacl_path: Path = Path("shacl/shacl-mcp-gatekeeper.ttl"),
+    ) -> None:
+        self.graph = Graph()
+        self.graph.parse(ontology_path, format="turtle")
+        self.shacl_graph = Graph()
+        self.shacl_graph.parse(shacl_path, format="turtle")
+        self.telemetry: dict[tuple[str, str, str], dict[str, Any]] = {
+            (
+                str(AG.TOOL_OCR_MEDICAL_VERIFIED),
+                str(AG.canComposeWith),
+                str(AG.AGENT_A2A_COMPLIANCE_CHECK),
+            ): {
+                "ag:executionSuccessRate": 0.994,
+                "ag:p95LatencyMs": 125,
+                "ag:coInstallAffinityScore": 0.92,
+                "ag:costPer1kCallsEur": 1.85,
+                "prov:wasDerivedFrom": "otel-prod-telemetry-2026-12",
+            },
+            (
+                str(AG.AGENT_A2A_COMPLIANCE_CHECK),
+                str(AG.canComposeWith),
+                str(AG.TOOL_ERP_POSTING_GUARDED),
+            ): {
+                "ag:executionSuccessRate": 0.998,
+                "ag:p95LatencyMs": 85,
+                "ag:coInstallAffinityScore": 0.95,
+                "ag:costPer1kCallsEur": 0.90,
+                "prov:wasDerivedFrom": "otel-prod-telemetry-2026-12",
+            },
+        }
+```
+
+---
+
+## 9. GraphDB `SPARQL-star` & Neo4j AuraDB `Cypher` Queries + Verified Results
+
+### 9.1 Ontotext GraphDB 11.5 (`SPARQL-star` Edge Telemetry Query)
+Executed against repository `agentic-mcp-kg` (`OWL2-RL` ruleset):
+
+```sparql
+PREFIX ag: [http://neurozeljko.org/ontologies/agentic-mcp#](http://neurozeljko.org/ontologies/agentic-mcp#)
+
+SELECT ?step1 ?step2 ?step3 ?lat12 ?lat23 (?lat12 + ?lat23 AS ?totalP95LatencyMs) ?sr12 ?sr23
+WHERE {
+    ?step1 ag:requiresInputSchema ag:PDF_Medical_Invoice .
+    ?step3 ag:producesOutputSchema ag:ERP_Receipt_JSON .
+
+    << ?step1 ag:canComposeWith ?step2 >> ag:p95LatencyMs ?lat12 ;
+                                         ag:executionSuccessRate ?sr12 .
+    << ?step2 ag:canComposeWith ?step3 >> ag:p95LatencyMs ?lat23 ;
+                                         ag:executionSuccessRate ?sr23 .
+}
+```
+
+**Verified GraphDB Output (`0.1s`):**
+| `?step1` | `?step2` | `?step3` | `?lat12` | `?lat23` | `?totalP95LatencyMs` | `?sr12` | `?sr23` |
+| :--- | :--- | :--- | :--- | :--- | :--- | :--- | :--- |
+| `ag:TOOL_OCR_MEDICAL_VERIFIED` | `ag:AGENT_A2A_COMPLIANCE_CHECK` | `ag:TOOL_ERP_POSTING_GUARDED` | `125` | `85` | **`210`** | `0.994` | `0.998` |
+
+### 9.2 Neo4j AuraDB Free (`Cypher / ISO GQL` Weighted Path Optimization)
+Synchronized via `src/export_neo4j_cypher.py` (`queries/neo4j_aura_seed.cypher`) and ranked by `(executionSuccessRate * coInstallAffinityScore) / p95LatencyMs`:
+
+```cypher
+MATCH path = (start:ExecutableArtifact)-[:CAN_COMPOSE_WITH*1..3]->(end:ExecutableArtifact)
+WHERE start.handlesPII = true
+  AND NOT start:UnapprovedHighRiskTool
+  AND NOT end:UnapprovedHighRiskTool
+WITH path,
+     relationships(path) AS rels,
+     [n IN nodes(path) | n.uri] AS chainIris
+WITH chainIris,
+     reduce(totLat = 0, r IN rels | totLat + r.p95LatencyMs) AS totalP95LatencyMs,
+     reduce(minSr = 1.0, r IN rels | CASE WHEN r.executionSuccessRate < minSr THEN r.executionSuccessRate ELSE minSr END) AS minSuccessRate,
+     reduce(affProd = 1.0, r IN rels | affProd * r.coInstallAffinityScore) AS affinityProduct
+RETURN chainIris,
+       totalP95LatencyMs,
+       minSuccessRate,
+       round((minSuccessRate * affinityProduct) / totalP95LatencyMs, 6) AS routingScore
+ORDER BY routingScore DESC
+LIMIT 5;
+```
+
+**Verified Neo4j AuraDB Output (`42 ms`):**
+| `chainIris` | `totalP95LatencyMs` | `minSuccessRate` | `routingScore` |
+| :--- | :--- | :--- | :--- |
+| `["ag:AGENT_A2A_COMPLIANCE_CHECK", "ag:TOOL_ERP_POSTING_GUARDED"]` | `85` | `0.998` | `0.011154` |
+| `["ag:TOOL_OCR_MEDICAL_VERIFIED", "ag:AGENT_A2A_COMPLIANCE_CHECK"]` | `125` | `0.994` | `0.007316` |
+| `["ag:TOOL_OCR_MEDICAL_VERIFIED", "ag:AGENT_A2A_COMPLIANCE_CHECK", "ag:TOOL_ERP_POSTING_GUARDED"]` | **`210`** | **`0.994`** | **`0.004137`** |
+
+---
+
+## 10. Competency Questions (`CQ1–CQ5`) & Automated `pytest` Suite
+
+| ID | Competency Question | Verified Result & Mechanism |
+| :--- | :--- | :--- |
+| **CQ1** | Which 3-step chains connect `PDF_Medical_Invoice` to `ERP_Receipt_JSON` with verified HIPAA & ISO/IEC 42001 audits? | `TOOL_OCR_MEDICAL_VERIFIED` $\rightarrow$ `AGENT_A2A_COMPLIANCE_CHECK` $\rightarrow$ `TOOL_ERP_POSTING_GUARDED` |
+| **CQ2** | Which tools rely solely on a `VendorSelfClaim` without independent third-party attestation? | `ag:TOOL_OCR_CHEAP_SELFCLAIMED` (excluded from composition) |
+| **CQ3** | Which write-capable tools violate least-privilege governance by missing `HumanInTheLoopApprovalDuty`? | `ag:TOOL_ERP_ROGUE_AUTOWRITE` (`UnapprovedHighRiskTool`, blocked by SHACL) |
+| **CQ4** | What are the total P95 latency and minimum edge success rates of the selected chain? | `210 ms` total P95 latency; `0.994` and `0.998` success rates |
+| **CQ5** | Which artifacts in the graph are permitted to process `handlesPII = true` without exfiltration risk? | `TOOL_OCR_MEDICAL_VERIFIED` & `AGENT_A2A_COMPLIANCE_CHECK` (`TOOL_ANALYTICS_PII_LEAK` denied) |
+
+### Automated Verification Suite (`tests/test_agentic_governance.py`)
+```python
+from src.mcp_governance_server import (
+    discover_verified_tool_chain,
+    enforce_odrl_guardrail,
+    generate_art13_explainability_trace,
+)
+
+
+def test_cq1_and_cq2_discover_verified_chain_excludes_self_claim() -> None:
+    result = discover_verified_tool_chain(
+        intent_text="Extract medical PDF invoice and post to SAP ERP",
+        required_regimes=["HIPAA", "ISO42001"],
+        max_latency_ms=300,
+    )
+    assert result["selected_chain"] == [
+        "ag:TOOL_OCR_MEDICAL_VERIFIED",
+        "ag:AGENT_A2A_COMPLIANCE_CHECK",
+        "ag:TOOL_ERP_POSTING_GUARDED",
+    ]
+    excluded_ids = {item["tool_iri"] for item in result["excluded_candidates"]}
+    assert "ag:TOOL_OCR_CHEAP_SELFCLAIMED" in excluded_ids
+
+
+def test_cq3_enforce_odrl_guardrail_blocks_rogue_autowrite() -> None:
+    decision = enforce_odrl_guardrail(
+        tool_iri="ag:TOOL_ERP_ROGUE_AUTOWRITE",
+        caller_role="ag:ExecutionWriterRole",
+        operation_type="ag:StateMutatingWriteOperation",
+        payload_contains_pii=False,
+        amount_eur=2500.0,
+    )
+    assert decision["decision"] == "DENY"
+    assert decision["violated_shacl_shape"] == "ag:WriteActionHITLShape"
+
+
+def test_cq3_guarded_erp_posting_requires_hitl() -> None:
+    decision = enforce_odrl_guardrail(
+        tool_iri="ag:TOOL_ERP_POSTING_GUARDED",
+        caller_role="ag:ExecutionWriterRole",
+        operation_type="ag:StateMutatingWriteOperation",
+        payload_contains_pii=False,
+        amount_eur=2500.0,
+    )
+    assert decision["decision"] == "REQUIRE_HITL"
+    assert decision["odrl_duty_required"] == "ag:HumanInTheLoopApprovalDuty"
+
+
+def test_cq4_and_art13_explainability_trace() -> None:
+    trace = generate_art13_explainability_trace(workflow_id="wf-med-invoice-2026-12")
+    assert trace["total_p95_latency_ms"] == 210
+    assert trace["min_execution_success_rate"] == 0.994
+    assert "human_oversight_gate" in trace
+    assert len(trace["rejected_candidates_with_proof"]) >= 3
+
+
+def test_cq5_pii_exfiltration_tool_denied() -> None:
+    decision = enforce_odrl_guardrail(
+        tool_iri="ag:TOOL_ANALYTICS_PII_LEAK",
+        caller_role="ag:AuditObserverRole",
+        operation_type="ag:ExternalPIIExportOperation",
+        payload_contains_pii=True,
+        amount_eur=0.0,
+    )
+    assert decision["decision"] == "DENY"
+```
+
+---
+
+## 11. Repository Structure & Quickstart
 
 ```text
 07-agentic-capability-mcp-orchestration-kg/
 ├── ontology/
-│   ├── agentic-mpc-capability.ttl          # Core OWL 2 DL ontology, axioms, English annotations & 12 individuals
-│   └── agentic-mcp-shapes.shacl.ttl        # W3C SHACL closed-world governance validation shapes
-├── agentic-mcp-ontology-graph.png          # Visual VOWL ontology schema diagram
-└── README.md                               # Architectural specification, taxonomy & validation documentation
+│   ├── agentic-mpc-capability.ttl       # OWL 2 DL TBox, RBox, SWRL rules & ABox instances
+│   └── agentic-mcp-telemetry.ttls       # RDF-star quoted triple edge telemetry & PROV-O lineage
+├── shacl/
+│   └── shacl-mcp-gatekeeper.ttl         # W3C SHACL shapes enforcing HITL, ownership & audit validity
+├── queries/
+│   ├── competency-questions.sparql      # SPARQL / SPARQL-star validation queries (CQ1-CQ5)
+│   └── neo4j_aura_seed.cypher           # Exported Cypher graph & weighted path ranking queries
+├── src/
+│   ├── mcp_governance_server.py         # Live FastMCP server & ODRL/SHACL decision engine
+│   └── export_neo4j_cypher.py           # RDF-to-Cypher property graph synchronization script
+├── tests/
+│   └── test_agentic_governance.py       # Automated pytest suite verifying CQ1-CQ5 & MCP tools
+├── graphdb-visual-graph.png             # Ontotext GraphDB visual graph of verified workflow
+├── pyproject.toml
+├── requirements.txt
+└── README.md
 ```
 
----
+### Run Verification Suite Locally
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+pytest -v
+```
 
-## 🚀 Quickstart & Reproduction in Protégé
-
-1. **Load Ontology:** Open `ontology/agentic-mpc-capability.ttl` in **Protégé 5.6+**.
-2. **Run DL Reasoner:** Navigate to **Reasoner → HermiT 1.4.3** and press **`⌘ + R`** (`Ctrl + R`). Inspect **Individuals by class → Individuals (Inferred)** to verify automatic classification of all 4 executable artifacts.
-3. **Execute DL Queries:** Open the **DL Query** tab, enable **Instances**, and run `CQ1–CQ3` above.
-4. **Run SHACL Validation:** Open the **SHACL Editor** tab, load `ontology/agentic-mcp-shapes.shacl.ttl`, and click **Validate** to inspect the `sh:Violation` report blocking `unsupervisedLedgerPosterTool` and `externalCrmPiiSyncTool`.
-
----
-
+### Launch the Live FastMCP Server
+```bash
+python -m src.mcp_governance_server
+```
 ## 👤 Author
 
 **Željko Popov** — SAP S/4HANA Integration Architect & Semantic & Knowledge Graph Architect  
