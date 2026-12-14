@@ -1,0 +1,79 @@
+@prefix ag:   <http://neurozeljko.org/ontologies/agentic-mcp#> .
+@prefix odrl: <http://www.w3.org/ns/odrl/2/> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+ag:MCPRegistrationMandatoryShape
+    a sh:NodeShape ;
+    sh:targetClass ag:MCPTool, ag:AutonomousA2AAgent ;
+    sh:property [
+        sh:path ag:technicalOwnerEmail ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:pattern "^[^@]+@[^@]+\\.[^@]+$" ;
+        sh:severity sh:Violation ;
+        sh:message "Registration Violation: Executable artifact must declare a valid technicalOwnerEmail." ;
+    ] ;
+    sh:property [
+        sh:path ag:governedByODRLPolicy ;
+        sh:or ( [ sh:class ag:Policy ] [ sh:class odrl:Policy ] ) ;
+        sh:minCount 1 ;
+        sh:severity sh:Violation ;
+        sh:message "ODRL Governance Violation: Executable artifact must be bound to at least one governedByODRLPolicy." ;
+    ] ;
+    sh:property [
+        sh:path ag:artifactVersion ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ;
+        sh:severity sh:Violation ;
+        sh:message "Versioning Violation: Executable artifact must declare an artifactVersion string." ;
+    ] ;
+    sh:property [
+        sh:path ag:lifecycleStatus ;
+        sh:datatype xsd:string ;
+        sh:in ( "Active" "Deprecated" "Revoked" ) ;
+        sh:minCount 1 ;
+        sh:severity sh:Violation ;
+        sh:message "Lifecycle Violation: lifecycleStatus must be one of Active, Deprecated, or Revoked." ;
+    ] .
+
+ag:WriteActionHITLShape
+    a sh:NodeShape ;
+    sh:targetSubjectsOf ag:requiresOperationType ;
+    sh:or (
+        [
+            sh:not [
+                sh:property [
+                    sh:path ag:requiresOperationType ;
+                    sh:class ag:StateMutatingWriteOperation ;
+                    sh:minCount 1 ;
+                ]
+            ]
+        ]
+        [
+            sh:property [
+                sh:path ag:governedByODRLPolicy ;
+                sh:class ag:HumanInTheLoopApprovalDuty ;
+                sh:minCount 1 ;
+            ] ;
+            sh:property [
+                sh:path ag:isHumanApprovalRequired ;
+                sh:hasValue true ;
+                sh:minCount 1 ;
+            ]
+        ]
+    ) ;
+    sh:severity sh:Violation ;
+    sh:message "EU AI Act Art. 14 / HITL Gate Violation: StateMutatingWriteOperation requires an active ag:HumanInTheLoopApprovalDuty and isHumanApprovalRequired = true." .
+
+ag:AuditExpiryShape
+    a sh:NodeShape ;
+    sh:targetClass ag:IndependentThirdPartyAudit ;
+    sh:property [
+        sh:path ag:auditValidUntil ;
+        sh:datatype xsd:dateTime ;
+        sh:minInclusive "2026-12-11T00:00:00Z"^^xsd:dateTime ;
+        sh:minCount 1 ;
+        sh:severity sh:Violation ;
+        sh:message "Audit Validity Violation: IndependentThirdPartyAudit must have auditValidUntil >= 2026-12-11T00:00:00Z." ;
+    ] .

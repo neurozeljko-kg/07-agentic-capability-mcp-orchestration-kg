@@ -1,0 +1,37 @@
+# ==============================================================================
+# GRAPHDB SPARQL & SPARQL-STAR GOVERNANCE QUERIES
+# ==============================================================================
+
+PREFIX ag:   <http://neurozeljko.org/ontologies/agentic-mcp#>
+PREFIX prov: <http://www.w3.org/ns/prov#>
+PREFIX rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
+PREFIX xsd:  <http://www.w3.org/2001/XMLSchema#>
+
+# Q1: Discover verified 3-step medical invoice chains with RDF-star telemetry
+SELECT ?step1 ?step2 ?step3 ?lat12 ?lat23 (?lat12 + ?lat23 AS ?totalP95LatencyMs) ?sr12 ?sr23
+WHERE {
+    ?step1 ag:requiresInputSchema ag:PDF_Medical_Invoice ;
+           ag:canComposeWith ?step2 .
+    ?step2 ag:canComposeWith ?step3 .
+    ?step3 ag:producesOutputSchema ag:ERP_Receipt_JSON .
+
+    << ?step1 ag:canComposeWith ?step2 >> ag:p95LatencyMs ?lat12 ;
+                                         ag:executionSuccessRate ?sr12 .
+    << ?step2 ag:canComposeWith ?step3 >> ag:p95LatencyMs ?lat23 ;
+                                         ag:executionSuccessRate ?sr23 .
+}
+
+# Q2: Audit excluded self-claimed vs. unapproved high-risk vs. PII-blocked tools
+SELECT ?tool ?riskClass ?attestationType
+WHERE {
+    ?tool a ag:MCPTool .
+    OPTIONAL {
+        ?tool a ?riskClass .
+        FILTER (?riskClass IN (ag:UnapprovedHighRiskTool, ag:BlockedPIIExfiltrationTool))
+    }
+    OPTIONAL {
+        ?tool ag:hasAttestation ?att .
+        ?att a ?attestationType .
+        FILTER (?attestationType IN (ag:VendorSelfClaim, ag:IndependentThirdPartyAudit))
+    }
+}

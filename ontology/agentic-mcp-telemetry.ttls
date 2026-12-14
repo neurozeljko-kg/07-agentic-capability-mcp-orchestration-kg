@@ -1,0 +1,46 @@
+@prefix ag:   <http://neurozeljko.org/ontologies/agentic-mcp#> .
+@prefix prov: <http://www.w3.org/ns/prov#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+
+# Step 1 -> Step 2 verified composition edge
+<< ag:TOOL_OCR_MEDICAL_VERIFIED ag:canComposeWith ag:AGENT_A2A_COMPLIANCE_CHECK >>
+    ag:executionSuccessRate "0.994"^^xsd:double ;
+    ag:p95LatencyMs 125 ;
+    ag:coInstallAffinityScore "0.92"^^xsd:double ;
+    ag:costPer1kCallsEur "1.85"^^xsd:double ;
+    prov:wasDerivedFrom "otel-prod-telemetry-2026-12" .
+
+# Step 2 -> Step 3 verified composition edge
+<< ag:AGENT_A2A_COMPLIANCE_CHECK ag:canComposeWith ag:TOOL_ERP_POSTING_GUARDED >>
+    ag:executionSuccessRate "0.998"^^xsd:double ;
+    ag:p95LatencyMs 85 ;
+    ag:coInstallAffinityScore "0.95"^^xsd:double ;
+    ag:costPer1kCallsEur "0.90"^^xsd:double ;
+    prov:wasDerivedFrom "otel-prod-telemetry-2026-12" .
+
+# Capability-level telemetry annotations
+<< ag:TOOL_OCR_MEDICAL_VERIFIED ag:exposesCapability ag:medDocExtractionCap >>
+    ag:executionSuccessRate "0.994"^^xsd:double ;
+    ag:p95LatencyMs 125 ;
+    ag:costPer1kCallsEur "1.85"^^xsd:double ;
+    prov:wasDerivedFrom "prometheus-mcp-gateway-2026-12" .
+
+<< ag:AGENT_A2A_COMPLIANCE_CHECK ag:exposesCapability ag:complianceVerifyCap >>
+    ag:executionSuccessRate "0.998"^^xsd:double ;
+    ag:p95LatencyMs 85 ;
+    ag:costPer1kCallsEur "0.90"^^xsd:double ;
+    prov:wasDerivedFrom "prometheus-mcp-gateway-2026-12" .
+
+<< ag:TOOL_ERP_POSTING_GUARDED ag:exposesCapability ag:financialPostingCap >>
+    ag:executionSuccessRate "0.999"^^xsd:double ;
+    ag:p95LatencyMs 110 ;
+    ag:costPer1kCallsEur "2.40"^^xsd:double ;
+    prov:wasDerivedFrom "prometheus-mcp-gateway-2026-12" .
+
+# Excluded self-claimed competitor metrics (faster & cheaper, but excluded due to VendorSelfClaim)
+<< ag:TOOL_OCR_CHEAP_SELFCLAIMED ag:exposesCapability ag:medDocExtractionCap >>
+    ag:executionSuccessRate "0.941"^^xsd:double ;
+    ag:p95LatencyMs 60 ;
+    ag:coInstallAffinityScore "0.41"^^xsd:double ;
+    ag:costPer1kCallsEur "0.35"^^xsd:double ;
+    prov:wasDerivedFrom "sandbox-benchmark-2026-12" .

@@ -1,0 +1,43 @@
+@prefix ag:   <http://neurozeljko.org/ontologies/agentic-mcp#> .
+@prefix sh:   <http://www.w3.org/ns/shacl#> .
+@prefix xsd:  <http://www.w3.org/2001/XMLSchema#> .
+@prefix rdf:  <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+
+ag:MCPToolGovernanceShape
+    a sh:NodeShape ;
+    sh:targetClass ag:MCPTool ;
+    sh:property [
+        sh:path ag:auditLoggingEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ;
+        sh:severity sh:Violation ;
+        sh:message "EU AI Act Art. 12/13 Violation: Every MCPTool must have auditLoggingEnabled set to true." ;
+    ] ;
+    sh:property [
+        sh:path ag:hasComplianceAttestation ;
+        sh:class ag:ComplianceAttestation ;
+        sh:minCount 1 ;
+        sh:severity sh:Violation ;
+        sh:message "Governance Violation: MCPTool lacks a linked ComplianceAttestation record." ;
+    ] .
+
+ag:AutonomousAgentArt13Shape
+    a sh:NodeShape ;
+    sh:targetClass ag:AutonomousA2AAgent ;
+    sh:property [
+        sh:path ag:auditLoggingEnabled ;
+        sh:datatype xsd:boolean ;
+        sh:hasValue true ;
+        sh:minCount 1 ;
+        sh:severity sh:Violation ;
+        sh:message "EU AI Act Art. 13 Violation: AutonomousA2AAgent must have auditLoggingEnabled set to true." ;
+    ] ;
+    sh:property [
+        sh:path ag:governedByComplianceRegime ;
+        sh:class ag:ComplianceRegimeConcept ;
+        sh:minCount 1 ;
+        sh:severity sh:Violation ;
+        sh:message "EU AI Act Art. 13 Violation: AutonomousA2AAgent must declare a governing ComplianceRegimeConcept." ;
+    ] .
